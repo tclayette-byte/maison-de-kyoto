@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fr" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Maison de Kyoto · Restaurant japonais au Vésinet</title>
+<meta name="description" content="Restaurant japonais au Vésinet depuis 2007. Makis, sushis, sashimis, brochettes, menus. Commandez en ligne et retirez au restaurant.">
+<meta name="theme-color" content="#1C2541">
+<link rel="icon" href="https://lamaisondekyoto.com/wp-content/uploads/2021/01/cropped-favicon-lmk-21-270x270.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C2541; --ink-2:#2E3A5C; --sun:#D8432B; --sun-dark:#B8341F;
+  --paper:#FFFFFF; --mist:#F4F3F0; --line:#E4E2DD; --muted:#686C78; --matcha:#57733A;
+  --serif:"Shippori Mincho B1", "Hiragino Mincho ProN", Georgia, serif;
+  --sans:"Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head:64px; --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.serif{font-family:var(--serif)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+.top{position:sticky;top:0;z-index:40;height:var(--head);background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{height:100%;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand .dot{width:26px;height:26px;border-radius:50%;background:var(--sun);position:relative;flex:none}
+.brand b{font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.01em;line-height:1}
+.nav{display:none;gap:26px;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--sun)}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#fff;text-decoration:none;position:relative}
+.cartbtn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cartbtn .n{position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--sun);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cartbtn .n.on{transform:scale(1)}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.15)}}
+@media(min-width:900px){.nav{display:flex}.top .tel{display:none}}
+
+/* Hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
+/* Seigaiha : vagues du tissu teint à l'indigo, plus présentes derrière la photo, effacées sous le texte */
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 150%,transparent 24%,#2A3763 24%,#2A3763 26.5%,transparent 26.5%,transparent 36%,#2A3763 36%,#2A3763 38.5%,transparent 38.5%),
+    radial-gradient(circle at 0 150%,transparent 24%,#2A3763 24%,#2A3763 26.5%,transparent 26.5%,transparent 36%,#2A3763 36%,#2A3763 38.5%,transparent 38.5%),
+    radial-gradient(circle at 50% 100%,#1C2541 10%,#2A3763 10%,#2A3763 13%,#1C2541 13%,#1C2541 23%,#2A3763 23%,#2A3763 26%,#1C2541 26%,#1C2541 36%,#2A3763 36%,#2A3763 39%,#1C2541 39%,#1C2541 49%,#2A3763 49%,#2A3763 52%,#1C2541 52%,#1C2541 62%,#2A3763 62%,#2A3763 65%,#1C2541 65%,#1C2541 71%,transparent 71%),
+    radial-gradient(circle at 100% 50%,#1C2541 5%,#2A3763 5%,#2A3763 8%,#1C2541 8%,#1C2541 15%,#2A3763 15%,#2A3763 18%,#1C2541 18%,#1C2541 26%,#2A3763 26%,#2A3763 29%,#1C2541 29%,#1C2541 37%,#2A3763 37%,#2A3763 40%,#1C2541 40%,#1C2541 49%,transparent 49%),
+    radial-gradient(circle at 0 50%,#1C2541 5%,#2A3763 5%,#2A3763 8%,#1C2541 8%,#1C2541 15%,#2A3763 15%,#2A3763 18%,#1C2541 18%,#1C2541 26%,#2A3763 26%,#2A3763 29%,#1C2541 29%,#1C2541 37%,#2A3763 37%,#2A3763 40%,#1C2541 40%,#1C2541 49%,transparent 49%);background-color:#1C2541;background-size:84px 42px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 42%,transparent 62%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 42%,transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--sun) 0 calc(20% - 3px),transparent calc(20% - 3px) 20%);opacity:.9;pointer-events:none}
+@media(min-width:760px){.hero::before{background-size:104px 52px;-webkit-mask-image:linear-gradient(270deg,#000 0%,rgba(0,0,0,.6) 38%,transparent 64%);mask-image:linear-gradient(270deg,#000 0%,rgba(0,0,0,.6) 38%,transparent 64%)}}
+.hero-grid{display:grid;gap:8px;padding:24px 0 36px;position:relative;z-index:1}
+.hero-art{position:relative;display:block;width:100%;max-width:440px;margin:10px 0 24px;justify-self:center}
+.hero-art .disc{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:var(--sun);right:-8%;top:-14%}
+.hero-art .shot{position:relative;width:100%;aspect-ratio:1024/759;object-fit:cover;border-radius:20px;box-shadow:0 0 0 6px var(--ink),0 22px 44px rgba(0,0,0,.35);background:var(--ink-2);transition:transform .3s}
+.hero-art:hover .shot{transform:translateY(-3px)}
+.hero-art .kanji{display:none}
+.since{font-size:14px;font-weight:500;color:rgba(255,255,255,.75);margin-bottom:10px}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(30px,8.2vw,64px);line-height:1.08;letter-spacing:-.005em;max-width:17ch;text-wrap:balance}
+.hero p.lead{margin-top:14px;font-size:16.5px;max-width:40ch;color:rgba(255,255,255,.85)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:500}
+.status i{width:9px;height:9px;border-radius:50%;background:#7BD88F;box-shadow:0 0 0 4px rgba(123,216,143,.25)}
+.status.closed i{background:#F0A090;box-shadow:0 0 0 4px rgba(240,160,144,.25)}
+.ctas{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-sun{background:var(--sun);color:#fff}
+.btn-sun:hover{background:var(--sun-dark)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.wide{width:100%}
+@media(max-width:759px){.hero .ctas .btn{flex:1 1 100%}}
+@media(min-width:760px){
+  .hero-grid{grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding:72px 0 84px}
+  .hero-art{order:2;max-width:520px;margin:0 0 0 auto}
+  .hero-art .disc{width:52%;right:-10%;top:-18%}
+  .hero-art .kanji{display:block;position:absolute;left:-46px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:.3em;color:var(--sun)}
+  .hero h1{font-size:clamp(40px,4.6vw,62px)}
+}
+/* Facts */
+.facts{border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;display:flex;gap:28px;overflow-x:auto;padding:18px 0;scrollbar-width:none}
+.facts ul::-webkit-scrollbar{display:none}
+.facts li{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:15px;font-weight:500}
+.facts li svg{color:var(--sun)}
+
+/* Sections */
+section{scroll-margin-top:var(--head)}
+.sec{padding:56px 0}
+.sec h2{font-family:var(--serif);font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-.005em}
+.sec .intro{color:var(--muted);margin-top:8px;max-width:52ch}
+
+/* Envies carousel */
+.envies{display:grid;grid-auto-flow:column;grid-auto-columns:68%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 20px 6px;margin:0 -20px;scrollbar-width:none}
+.envies::-webkit-scrollbar{display:none}
+.envie{scroll-snap-align:start;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--mist);position:relative;text-align:left}
+.envie img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.envie:hover img{transform:scale(1.03)}
+.envie .go{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+@media(min-width:760px){.envies{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:26px 0 0;overflow:visible}}
+
+/* Menu */
+.menu{background:var(--mist);padding-bottom:40px}
+.menu-head{padding:48px 0 18px}
+.tools{display:flex;gap:10px;margin-top:18px}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.search input{border:0;outline:0;flex:1;min-width:0;background:none;font-size:16px}
+.favbtn{flex:none;height:50px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
+.favbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.favbtn[aria-pressed="true"] svg{fill:var(--sun);stroke:var(--sun)}
+.chips{position:sticky;top:var(--head);z-index:30;background:rgba(244,243,240,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chips .row{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none;max-width:1180px;margin:0 auto}
+.chips .row::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:500;white-space:nowrap}
+.chip[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cat-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:28px 0 14px}
+.cat-title h3{font-family:var(--serif);font-weight:800;font-size:28px;line-height:1.15}
+.cat-title span{color:var(--muted);font-size:14px;white-space:nowrap}
+.banner{border-radius:18px;overflow:hidden;margin-bottom:16px;aspect-ratio:1024/373;background:#ddd}
+.banner img{width:100%;height:100%;object-fit:cover}
+.group{font-family:var(--serif);font-weight:700;font-size:20px;margin:22px 0 10px}
+.group:first-child{margin-top:0}
+.list{display:grid;gap:12px}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.list{grid-template-columns:1fr 1fr 1fr}}
+.item{display:grid;grid-template-columns:1fr 108px;gap:14px;align-items:start;background:#fff;border-radius:var(--r);padding:14px;text-align:left;width:100%;border:1px solid transparent;transition:border-color .2s}
+.item:hover{border-color:var(--line)}
+.item .t{min-width:0}
+.item .h{display:block;font-family:var(--serif);font-weight:700;font-size:17.5px;line-height:1.25}
+.item .sub{display:block;font-size:14px;color:var(--muted);margin-top:1px}
+.item .d{font-size:14px;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.price{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--mist);color:var(--ink-2)}
+.tag.veg{background:#E9F0E1;color:var(--matcha);display:inline-flex;align-items:center;gap:4px}
+.tag.veg svg{width:13px;height:13px}
+.thumb{position:relative;width:108px;height:108px;border-radius:14px;overflow:hidden;background:var(--mist)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.add{position:absolute;right:6px;bottom:6px;min-width:36px;height:36px;padding:0 8px;border-radius:999px;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:700;box-shadow:0 2px 8px rgba(28,37,65,.18)}
+.add.in{background:var(--sun);color:#fff}
+.add svg{width:18px;height:18px;stroke-width:2.4}
+.empty{background:#fff;border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+@media(min-width:900px){.reviews{grid-template-columns:repeat(4,1fr);gap:12px}}
+.rev{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;background:#fff;transition:border-color .2s,box-shadow .2s}
+.rev:hover{border-color:var(--ink);box-shadow:0 6px 20px rgba(28,37,65,.1)}
+.rev-top{display:flex;align-items:center;gap:10px}
+.rev .logo{width:32px;height:32px;border-radius:8px;flex:none;background:var(--mist)}
+.rev .src{font-weight:700;font-size:15.5px}
+.rev-mid{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rev .score{font-family:var(--serif);font-weight:800;font-size:34px;line-height:1}
+.rev .stars{position:relative;display:inline-block;font-size:14px;letter-spacing:1px;color:#DCD8D0;line-height:1}
+.rev .stars b{position:absolute;inset:0 auto 0 0;overflow:hidden;white-space:nowrap;color:var(--sun);font-weight:400}
+.rev .rec{font-size:13px;font-weight:700;color:var(--sun)}
+.rev-bot{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.rev .cnt{font-size:13px;color:var(--muted)}
+.rev .see{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.rev:hover .see{text-decoration-color:var(--sun)}
+.rev .see svg{width:14px;height:14px}
+@media(min-width:900px){.rev{padding:20px}.rev .score{font-size:40px}.rev-bot{flex-direction:row;justify-content:space-between;align-items:center}}
+.awards{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:12px;overflow-x:auto;margin:16px -20px 0;padding:0 20px;scrollbar-width:none}
+.awards::-webkit-scrollbar{display:none}
+.awards img{flex:none;border-radius:14px;aspect-ratio:819/1024;object-fit:cover;width:100%;background:var(--mist)}
+@media(min-width:760px){.awards{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);margin:16px 0 0;padding:0}}
+
+/* Steps */
+.steps{list-style:none;display:grid;gap:12px;margin-top:24px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{counter-increment:s;position:relative;min-height:230px;border-radius:var(--r);overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+  background:linear-gradient(180deg,rgba(28,37,65,.25) 0%,rgba(28,37,65,.55) 45%,rgba(20,26,44,.92) 100%),var(--img) center/cover no-repeat,var(--ink)}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#fff;font-family:var(--serif);font-weight:800;font-size:19px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.steps b{display:block;font-family:var(--serif);font-size:21px;line-height:1.2;margin-bottom:4px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.steps p{min-height:calc(2 * 1.55em);line-height:1.55;color:rgba(255,255,255,.88);font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+@media(min-width:760px){.steps li{min-height:280px;padding:24px}}
+
+/* Étape 1 : maquette du site sur téléphone */
+.steps li.step-phone{background:radial-gradient(circle at 78% 30%,rgba(216,67,43,.55),rgba(216,67,43,0) 42%),#1C2541}
+.step-phone .mock{position:absolute;z-index:1;top:18px;right:18px;width:260px;height:520px;transform:scale(.56) rotate(-5deg);transform-origin:top right;border-radius:40px;background:#0E1424;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #3A4466}
+.step-phone .mock-in{display:flex;flex-direction:column;height:100%;border-radius:32px;overflow:hidden;background:#F4F3F0;color:#1C2541;font-family:var(--sans);position:relative}
+.m-notch{position:absolute;top:8px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0E1424;z-index:2}
+.m-head{display:flex;align-items:center;gap:7px;background:#fff;padding:40px 14px 12px;border-bottom:1px solid #E4E2DD}
+.m-dot{width:14px;height:14px;border-radius:50%;background:var(--sun);flex:none}
+.m-brand{font-family:var(--serif);font-weight:800;font-size:14px;margin-right:auto;white-space:nowrap}
+.m-bag{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center}
+.m-chips{display:flex;gap:6px;padding:10px 14px}
+.m-chips i{font-style:normal;font-size:11px;font-weight:500;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid #E4E2DD;white-space:nowrap}
+.m-chips i.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m-title{font-family:var(--serif);font-weight:800;font-size:19px;padding:4px 14px 8px}
+.m-row{display:grid;grid-template-columns:1fr 62px;gap:10px;align-items:center;margin:0 12px 8px;padding:10px;background:#fff;border-radius:12px}
+.m-row b{display:block;font-family:var(--serif);font-size:13px;line-height:1.2}
+.m-row small{display:block;font-size:10px;color:#686C78;line-height:1.3;margin-top:2px}
+.m-row em{display:block;font-style:normal;font-weight:700;font-size:12px;margin-top:5px}
+.m-row img{width:62px;height:62px;border-radius:9px;object-fit:cover;background:#E4E2DD}
+.m-bar{position:absolute;left:12px;right:12px;bottom:14px;height:40px;border-radius:999px;background:var(--sun);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 14px;font-size:11.5px;font-weight:700;box-shadow:0 6px 16px rgba(184,52,31,.35)}
+.m-bar em{font-style:normal;background:rgba(0,0,0,.16);padding:6px 10px;border-radius:999px}
+.step-phone .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(28,37,65,0) 30%,rgba(28,37,65,.75) 62%,rgba(20,26,44,.97) 100%)}
+.step-phone::before,.step-phone b,.step-phone p{position:relative;z-index:2}
+.steps li.step-phone::before{position:absolute}
+@media(min-width:760px){.step-phone .mock{transform:scale(.62) rotate(-5deg);right:28px}}
+/* Infos */
+.infos{display:grid;gap:12px;margin-top:24px}
+@media(min-width:900px){.infos{grid-template-columns:1fr 1.1fr;align-items:start;gap:28px}.map{position:sticky;top:calc(var(--head) + 20px);aspect-ratio:3/4}}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card+.card{margin-top:12px}
+.card h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours tr:last-child td{border:0}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:700;color:var(--sun)}
+.pay{display:flex;flex-wrap:wrap;gap:8px}
+.pay span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--mist)}
+.facade{margin-bottom:12px}
+.facade img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--mist)}
+.facade figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.map{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--mist);border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0}
+.addr{display:flex;gap:10px;margin-bottom:14px}
+.addr+.ctas{margin-top:0}
+
+/* Footer */
+footer{background:var(--ink);color:#fff;padding:44px 0 calc(110px + env(safe-area-inset-bottom))}
+footer .cols{display:grid;gap:24px;margin-top:24px}
+@media(min-width:760px){footer .cols{grid-template-columns:repeat(3,1fr)}footer{padding-bottom:44px}}
+footer h4{font-size:14px;opacity:.7;font-weight:500;margin-bottom:8px}
+footer a{text-decoration:none;opacity:.92}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;display:grid;gap:6px}
+footer .legal{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;opacity:.7;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Bottom cart bar */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.bar.on{transform:none}
+.bar button{width:100%;height:58px;border-radius:999px;background:var(--sun);color:#fff;display:flex;align-items:center;gap:12px;padding:0 8px 0 22px;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(184,52,31,.35)}
+.bar .q{margin-right:auto}
+.bar .tot{background:rgba(0,0,0,.16);height:44px;padding:0 18px;border-radius:999px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+@media(min-width:1100px){.chips .row{flex-wrap:wrap}}
+@media(min-width:900px){.bar{left:auto;right:24px;width:380px}}
+
+/* Sheets */
+.scrim{position:fixed;inset:0;background:rgba(20,26,44,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:70;left:0;right:0;bottom:0;max-height:92svh;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet.full{top:0;max-height:none;border-radius:0}
+@media(min-width:760px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,92vw);max-height:88vh;border-radius:24px;transform:translate(-50%,-46%) scale(.98);opacity:0;transition:transform .3s,opacity .3s}
+  .sheet.on{transform:translate(-50%,-50%);opacity:1}
+  .sheet.full{top:50%;max-height:92vh;border-radius:24px;width:min(640px,92vw)}
+}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0;flex:none}
+#pSheet .grab{position:absolute;left:50%;top:0;margin-left:-20px;z-index:2;background:rgba(255,255,255,.85)}
+#pSheet{overflow:hidden}
+@media(min-width:760px){.grab{display:none}}
+.sh-head{display:flex;align-items:center;gap:12px;padding:12px 20px 12px;flex:none}
+.sh-head h2{font-family:var(--serif);font-weight:800;font-size:24px;margin-right:auto}
+.sh-body{min-height:0;overflow-y:auto;padding:0 20px 20px;flex:1;overscroll-behavior:contain}
+.sh-foot{flex:none;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;border-radius:0 0 24px 24px}
+
+/* Product sheet */
+.pimg{position:relative;aspect-ratio:4/3;max-height:46svh;width:100%;background:var(--mist);overflow:hidden}
+.pinfo{padding:0 20px 20px}
+@media(min-width:760px){.pimg{margin:20px 20px 0;width:auto;border-radius:18px}}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg .close,.pimg .fav{position:absolute;top:12px;background:#fff}
+.pimg .close{right:12px}.pimg .fav{left:12px}
+.fav[aria-pressed="true"] svg{fill:var(--sun);stroke:var(--sun)}
+.ptitle{font-family:var(--serif);font-weight:800;font-size:28px;line-height:1.15;margin-top:18px}
+.psub{color:var(--muted);margin-top:2px}
+.compo{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.compo li{font-size:14.5px;padding:7px 13px;border-radius:12px;background:var(--mist)}
+.pdesc{margin-top:14px;color:var(--ink-2)}
+.qty{display:flex;align-items:center;gap:4px;background:var(--mist);border-radius:999px;padding:4px}
+.qty button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.qty button:disabled{opacity:.4;cursor:default}
+.qty output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.addrow{display:flex;gap:10px;align-items:center}
+.addrow .btn{flex:1;justify-content:space-between;padding:0 22px}
+
+/* Cart */
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--mist)}
+.line h4{font-size:15.5px;font-weight:700;line-height:1.3}
+.line .sub{font-size:13.5px;color:var(--muted)}
+.line .lp{font-size:14.5px;font-variant-numeric:tabular-nums;margin-top:2px}
+.line .qty{padding:3px}.line .qty button{width:34px;height:34px}
+.totals{margin-top:16px;display:grid;gap:8px;font-size:15px}
+.totals div{display:flex;justify-content:space-between}
+.totals .big{font-size:19px;font-weight:700;padding-top:8px;border-top:1px solid var(--line)}
+.promo{display:flex;gap:8px;margin-top:18px}
+.promo input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.promo button{height:46px;padding:0 16px;border-radius:12px;background:var(--mist);font-weight:700;font-size:15px}
+.msg{font-size:14px;color:var(--sun-dark);margin-top:6px;min-height:1em}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--mist);border-radius:14px;padding:14px;font-size:14.5px;margin-top:16px}
+.note svg{color:var(--sun);margin-top:2px}
+.cart-empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.cart-empty .bowl{width:84px;height:84px;border-radius:50%;background:var(--sun);margin:0 auto 18px;opacity:.9}
+
+/* Checkout */
+.co h3{font-family:var(--serif);font-weight:800;font-size:21px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.co h3:first-child{margin-top:6px}
+.co h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--sans);font-size:14px;display:grid;place-items:center}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:76px;padding:10px 0;border-radius:14px;border:1px solid var(--line);text-align:center;line-height:1.2}
+.day small{display:block;font-size:13px;color:var(--muted)}
+.day b{font-size:20px;font-family:var(--serif)}
+.day[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.day[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+.slots h5{font-size:14px;color:var(--muted);font-weight:500;margin:16px 0 8px}
+.slotgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:760px){.slotgrid{grid-template-columns:repeat(6,1fr)}}
+.slot{height:42px;border-radius:12px;border:1px solid var(--line);font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+.slot[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#fff}
+.field{display:grid;gap:6px;margin-bottom:12px}
+.field label{font-size:14px;font-weight:500}
+.field input,.field textarea{height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:#fff;width:100%}
+.field textarea{height:86px;padding:12px 14px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(28,37,65,.12)}
+.field.err input{border-color:var(--sun)}
+.field .e{font-size:13px;color:var(--sun-dark);display:none}
+.field.err .e{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paybox{border:1.5px solid var(--ink);border-radius:14px;padding:16px}
+.paybox b{display:block;margin-bottom:4px}
+.paybox p{font-size:14.5px;color:var(--muted)}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:14.5px}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--sun);flex:none}
+.check.err{color:var(--sun-dark)}
+.recap{font-size:14.5px;color:var(--muted)}
+
+/* Done */
+.done{text-align:center;padding:24px 4px 8px}
+.done .seal{width:110px;height:110px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;margin:0 auto 20px;animation:pop .55s cubic-bezier(.3,1.5,.5,1)}
+.done .seal svg{width:48px;height:48px;stroke-width:2.4}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.done h2{font-family:var(--serif);font-weight:800;font-size:30px;margin-bottom:6px}
+.ticket{margin:22px 0 0;border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:left;display:grid;gap:10px;font-size:15px}
+.ticket div{display:flex;justify-content:space-between;gap:16px}
+.ticket span{color:var(--muted)}
+.ticket b{text-align:right}
+.demo{font-size:13px;color:var(--muted);margin-top:14px}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:90;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:500;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Horizontal scrollers */
+.hs-wrap{position:relative}
+.hs-btn{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 10px rgba(28,37,65,.18);display:grid;place-items:center;z-index:3;opacity:0;pointer-events:none;transition:opacity .2s}
+.hs-btn.on{opacity:1;pointer-events:auto}
+.hs-btn.l{left:4px}.hs-btn.r{right:4px}
+.hs-btn svg{width:16px;height:16px;stroke-width:2.4}
+.hs.mr{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.hs.ml{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.hs.ml.mr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.auto{scroll-snap-type:none!important}
+@media(min-width:760px){.envies .clone,.awards .clone{display:none}}
+
+/* Animations d'affichage : une séquence d'ouverture, une révélation des étapes, et ce qui répond aux gestes */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sunIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes curtain{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.js .hero-art .disc{animation:sunIn .9s cubic-bezier(.2,.8,.2,1) both}
+.js .hero-art .shot{animation:rise .8s .15s cubic-bezier(.2,.8,.2,1) both}
+.js .hero-art .kanji{animation:fadeIn 1s .6s ease both}
+.js .hero-txt>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.js .hero-txt>:nth-child(1){animation-delay:.25s}.js .hero-txt>:nth-child(2){animation-delay:.33s}.js .hero-txt>:nth-child(3){animation-delay:.41s}.js .hero-txt>:nth-child(4){animation-delay:.49s}.js .hero-txt>:nth-child(5){animation-delay:.57s}
+.js .hero::after{transform-origin:left;animation:curtain 1s .55s cubic-bezier(.6,0,.2,1) both}
+.js .steps li{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .steps li:nth-child(2){transition-delay:.12s}.js .steps li:nth-child(3){transition-delay:.24s}
+.js .steps.in li{opacity:1;transform:none}
+.js .step-phone .mock{transition:transform 1s .2s cubic-bezier(.2,.8,.2,1)}
+.js .steps:not(.in) .step-phone .mock{transform:scale(.56) rotate(-5deg) translateY(60px)}
+#menuBody.swap .cat-title,#menuBody.swap .list,#menuBody.swap .group,#menuBody.swap .banner{animation:fadeIn .28s ease both}
+@media (prefers-reduced-motion:reduce){.js .steps li{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6H3Z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-chl" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-chr" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="La Maison de Kyoto, accueil"><span class="dot"></span><b>La Maison de Kyoto</b></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#carte">La carte</a>
+      <a href="#click-collect">Click &amp; Collect</a>
+      <a href="#avis">Avis</a>
+      <a href="#infos">Infos &amp; accès</a>
+    </nav>
+    <a class="iconbtn tel" href="tel:+33130714986" aria-label="Appeler le restaurant"><svg class="i"><use href="#i-phone"/></svg></a>
+    <button class="iconbtn cartbtn" id="cartBtn" aria-label="Ouvrir le panier"><svg class="i"><use href="#i-bag"/></svg><span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="wrap hero-grid">
+    <a class="hero-art" href="https://www.google.com/maps/dir/?api=1&destination=73+bis+boulevard+Carnot+78110+Le+V%C3%A9sinet" target="_blank" rel="noopener" aria-label="Itinéraire vers le restaurant, 73 bis boulevard Carnot">
+      <span class="disc" aria-hidden="true"></span>
+      <img class="shot" src="https://lamaisondekyoto.com/wp-content/uploads/2026/04/LMDK-ACCUEIL-RESTAURANT.jpg" alt="La devanture du restaurant, 73 bis boulevard Carnot au Vésinet" fetchpriority="high">
+      <span class="kanji" aria-hidden="true">京都の家</span>
+    </a>
+    <div class="hero-txt">
+      <p class="since">Restaurant japonais au Vésinet, depuis 2007</p>
+      <h1>Sushis, sashimis et brochettes, à emporter ou sur place</h1>
+      <p class="lead">Commandez en ligne, choisissez votre créneau et récupérez votre commande au comptoir.</p>
+      <div class="status" id="status"><i></i><span>…</span></div>
+      <div class="ctas">
+        <a class="btn btn-sun" href="#carte">Commander à emporter</a>
+        <a class="btn btn-ghost" href="tel:+33130714986"><svg class="i"><use href="#i-phone"/></svg>01 30 71 49 86</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts"><div class="wrap"><ul>
+  <li><svg class="i"><use href="#i-store"/></svg>Repas sur place et vente à emporter</li>
+  <li><svg class="i"><use href="#i-card"/></svg>Paiement au retrait</li>
+  <li><svg class="i"><use href="#i-pin"/></svg>Aucune livraison à domicile</li>
+</ul></div></div>
+
+<section class="sec" id="envies">
+  <div class="wrap">
+    <h2>Une envie précise ?</h2>
+    <p class="intro">Plats, menus, desserts et boissons, toute la carte est disponible à emporter.</p>
+    <div class="envies">
+      <button class="envie" data-go="froids"><img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2026/04/MENUS-FROIDS-ACCUEIL-819x1024.png" alt="Menus froids à emporter : sashimis, sushis, makis"><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+      <button class="envie" data-go="tempura"><img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2026/04/CROUSTILLANTS-TEMPURAS-819x1024.png" alt="Croustillants : tempuras, gyozas, poulet frit"><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+      <button class="envie" data-go="chauds"><img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2026/04/MENUS-CHAUDS-LMDK-819x1024.png" alt="Menus chauds à emporter : brochettes, gyozas, tempuras"><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+      <button class="envie" data-go="desserts"><img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2026/04/THE-VERT-DESSERTS-819x1024.png" alt="Desserts japonais"><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="carte">
+  <div class="wrap menu-head">
+    <h2 class="serif" style="font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.1">La carte</h2>
+    <p class="intro" style="color:var(--muted);margin-top:8px">Ajoutez vos plats, choisissez un créneau, payez sur place au moment du retrait.</p>
+    <div class="tools">
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">Rechercher un plat</span><input id="q" type="search" placeholder="Rechercher un plat" autocomplete="off"></label>
+      <button class="favbtn" id="favFilter" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg><span>Favoris</span></button>
+    </div>
+  </div>
+  <div class="chips"><div class="row" role="tablist" id="chips" aria-label="Catégories"></div></div>
+  <div class="wrap" id="menuBody" aria-live="polite"></div>
+</section>
+
+<section class="sec" id="click-collect">
+  <div class="wrap">
+    <h2>Click &amp; Collect</h2>
+    <p class="intro">Votre commande est prête à l’heure choisie, au 73 bis boulevard Carnot.</p>
+    <ol class="steps">
+      <li class="step-phone">
+        <span class="mock" aria-hidden="true"><span class="mock-in">
+          <span class="m-notch"></span>
+          <span class="m-head"><i class="m-dot"></i><span class="m-brand">La Maison de Kyoto</span><i class="m-bag">2</i></span>
+          <span class="m-chips"><i>Makis</i><i class="on">Sushis</i><i>Sashimis</i></span>
+          <span class="m-title">Sushis</span>
+          <span class="m-row"><span><b>Sushi Saumon</b><small>2 sushis au saumon.</small><em>5,00 €</em></span><img src="https://lamaisondekyoto.com/wp-content/uploads/2020/12/SUSHI-SAUMON.jpg" alt=""></span>
+          <span class="m-row"><span><b>Menu CS</b><small>Soupe miso, salade de choux, 8 sushis</small><em>16,90 €</em></span><img src="https://lamaisondekyoto.com/wp-content/uploads/2020/12/MENU-CS-SUSHIS-SAUMON.jpg" alt=""></span>
+          <span class="m-row"><span><b>Sushi Thon</b><small>2 sushis au thon.</small><em>6,00 €</em></span><img src="https://lamaisondekyoto.com/wp-content/uploads/2020/12/SUSHI-THON.jpg" alt=""></span>
+          <span class="m-bar"><span>Voir le panier (2 articles)</span><em>21,90 €</em></span>
+        </span></span>
+        <span class="shade" aria-hidden="true"></span>
+        <b>Composez votre commande</b><p>Toute la carte, des makis aux menus duo.</p></li>
+      <li style="--img:url(https://images.unsplash.com/photo-1502364271109-0a9a75a2a9df?w=900&q=70&auto=format&fit=crop)"><b>Choisissez votre créneau</b><p>Du lundi au samedi, midi ou soir. Tout est préparé pour l’heure choisie.</p></li>
+      <li style="--img:url(https://images.unsplash.com/photo-1616429368325-d5d7542b0ec3?w=900&q=70&auto=format&fit=crop)"><b>Retirez et payez sur place</b><p>Espèces, carte, titres-restaurant ou chèques vacances ANCV.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="avis" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Avis clients et récompenses</h2>
+    <div class="reviews" id="reviews"></div>
+    <div class="awards">
+      <img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2025/09/UBER-EATS-2025-LMDK-819x1024.jpg" alt="Uber Eats, livraison étoilée 2025">
+      <img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2025/09/2024-UBER-LMDK-819x1024.jpg" alt="Distinction Uber Eats 2024">
+      <img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2025/09/TRAVELLERS-CHOICE-2020-LMDK-819x1024.jpg" alt="Tripadvisor Travellers’ Choice 2020">
+      <img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2025/09/TRIP-ADVISOR-LMDK-2019-819x1024.jpg" alt="Tripadvisor, certificat d’excellence 2019">
+      <img loading="lazy" src="https://lamaisondekyoto.com/wp-content/uploads/2023/08/avis-LMDK-Tripadvisor.png" alt="Avis client Tripadvisor">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="infos" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Infos et accès</h2>
+    <div class="infos">
+      <div>
+        <div class="card">
+          <div class="addr"><svg class="i" style="color:var(--sun)"><use href="#i-pin"/></svg><div><b>73 bis, boulevard Carnot</b><br>78110 Le Vésinet</div></div>
+          <div class="ctas" style="margin-top:0">
+            <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=73+bis+boulevard+Carnot+78110+Le+V%C3%A9sinet" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="btn btn-line" href="tel:+33130714986">01 30 71 49 86</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Horaires</h3>
+          <table class="hours" id="hours"></table>
+        </div>
+        <div class="card">
+          <h3>Paiements acceptés au restaurant</h3>
+          <div class="pay"><span>Espèces</span><span>Carte bancaire, Visa, American Express</span><span>Titres-restaurant</span><span>Chèques vacances ANCV</span><span>Chèques</span></div>
+        </div>
+      </div>
+      <div class="map"><iframe title="Plan d’accès à La Maison de Kyoto" loading="lazy" src="https://www.google.com/maps?q=73%20bis%20boulevard%20Carnot%2078110%20Le%20V%C3%A9sinet&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#accueil"><span class="dot"></span><b>La Maison de Kyoto</b></a>
+    <div class="cols">
+      <div><h4>Le restaurant</h4><ul><li>73 bis, boulevard Carnot, 78110 Le Vésinet</li><li><a href="tel:+33130714986">01 30 71 49 86</a></li><li>Du lundi au samedi</li></ul></div>
+      <div><h4>Commander</h4><ul><li><a href="#carte">La carte</a></li><li><a href="#click-collect">Click &amp; Collect</a></li><li><a href="#" data-open="cart">Mon panier</a></li><li><a href="#" data-fav>Mes plats favoris</a></li></ul></div>
+      <div><h4>Nous suivre</h4><ul><li><a href="https://www.facebook.com/lamaisondekyoto/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://g.page/lamaisondekyoto?we" target="_blank" rel="noopener">Google</a></li><li><a href="https://www.ubereats.com/fr/paris/food-delivery/la-maison-de-kyoto/mTRgrhM8SkWXsXczRpVTzg" target="_blank" rel="noopener">Uber Eats</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 La Maison de Kyoto. Photos des étapes : Unsplash.</span><a href="https://lamaisondekyoto.com/conditions-generales-de-vente/" target="_blank" rel="noopener">Conditions générales de vente</a></div>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><button id="barBtn"><svg class="i"><use href="#i-bag"/></svg><span class="q" id="barQ">Voir le panier</span><span class="tot" id="barT">0,00 €</span></button></div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="grab"></div>
+  <div class="sh-body" id="pBody" style="padding:0"></div>
+  <div class="sh-foot"><div class="addrow">
+    <div class="qty"><button id="pMinus" aria-label="Retirer un"><svg class="i"><use href="#i-minus"/></svg></button><output id="pQty">1</output><button id="pPlus" aria-label="Ajouter un"><svg class="i"><use href="#i-plus"/></svg></button></div>
+    <button class="btn btn-sun" id="pAdd"><span>Ajouter</span><span id="pAddT"></span></button>
+  </div></div>
+</div>
+
+<div class="sheet" id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="grab"></div>
+  <div class="sh-head"><h2 id="cTitle">Votre panier</h2><button class="iconbtn" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sh-body" id="cBody"></div>
+  <div class="sh-foot" id="cFoot"><button class="btn btn-sun wide" id="toCheckout">Valider la commande</button></div>
+</div>
+
+<div class="sheet full" id="oSheet" role="dialog" aria-modal="true" aria-labelledby="oTitle">
+  <div class="sh-head"><button class="iconbtn" id="oBack" aria-label="Retour au panier"><svg class="i"><use href="#i-back"/></svg></button><h2 id="oTitle">Validation</h2><button class="iconbtn" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sh-body co" id="oBody"></div>
+  <div class="sh-foot" id="oFoot"><button class="btn btn-sun wide" id="placeOrder">Commander</button></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const IMG="https://lamaisondekyoto.com/wp-content/uploads/";
+// [nom, précision, composition, prix, image, plat seul?]
+const P=[
+["Salade d’algues","","Algues marinées.",6.00,"2020/12/Entree-agues-maison-de-kyoto.jpg"],
+["Salade de calamars","","Calamars cuits et légumes.",8.00,"2020/12/Entree-salade-calamars-maison-de-kyoto.jpg"],
+["Edamame","","Fèves de soja.",6.00,"2020/12/Entree-edamame-maison-de-kyoto.jpg"],
+["Kim Chi","","Choux épicés coréens.",6.00,"2020/12/KIM-CHI-ENTREE-LMDK.jpg"],
+["Salade de choux","","Choux, tomate, fèves de soja.",3.50,"2020/12/Entree-salade-choux-sesame-maison-de-kyoto.jpg"],
+["Oshinko","","Radis marinés.",6.00,"2020/12/Entree-oshinko-maison-de-kyoto.jpg"],
+["Soupe Miso","","Soupe japonaise. Algues, poireaux, tofu, bouillon dashi, miso.",3.50,"2020/12/Entree-soupe-miso-maison-de-kyoto.jpg"],
+["Tako Ball","","5 beignets de poulpe.",8.80,"2020/12/Entree-beignets-poulpe-maison-de-kyoto.jpg"],
+["Riz nature","","",2.00,"2021/03/bol-de-riz-la-maison-de-kyoto.jpg"],
+["Riz vinaigré","","",2.50,"2021/03/bol-de-riz-la-maison-de-kyoto.jpg"],
+["Nems végétariens","","4 nems végétariens. Pas de salade, ni de menthe.",6.00,"2020/12/Nems-poulet-maison-de-kyoto.jpg"],
+["Nems poulet","","4 nems au poulet. Pas de salade, ni de menthe.",6.00,"2020/12/Nems-poulet-maison-de-kyoto.jpg"],
+["Nems crevettes","","4 nems aux crevettes. Pas de salade, ni de menthe.",6.00,"2020/12/Nems-poulet-maison-de-kyoto.jpg"],
+["Ebi Furai","","Crevettes panées. 5 pièces.",8.80,"2021/01/Ebi-furai-maison-de-kyoto.jpg"],
+["Tempura crevettes","","Beignets de crevettes et légumes.",14.00,"2021/01/TEMPURA-CREVETTES-PLAT.jpg"],
+["Tempura crevettes et poisson","","Beignets de crevettes, thon, saumon et légumes.",16.00,"2021/01/TEMPURA-CREVETTES-POISSON.jpg"],
+["Poulpes Frits","","Tempura de poulpes épicés.",11.00,"2020/12/Entree-calamars-frits-maison-de-kyoto.jpg"],
+["Karaage","","Morceaux de poulet frits tendres et juteux.",8.80,"2024/03/Karaage-LMDK.jpg"],
+["Gyozas","Poulet","5 raviolis japonais au poulet.",6.50,"2020/12/Entree-gyozas-maison-de-kyoto.jpg"],
+["Gyozas","Légumes","5 raviolis japonais aux légumes.",6.50,"2020/12/Entree-gyozas-maison-de-kyoto.jpg"],
+["Maki Thon","Tekka","6 makis au thon.",6.80,"2020/12/MAKIS-THON.jpg"],
+["Maki Saumon","Shake","6 makis au saumon.",5.50,"2020/12/MAKIS-SAUMON.jpg"],
+["Maki Fromage","","6 makis au fromage.",5.00,"2020/12/MAKIS-FROMAGE.jpg"],
+["Maki avocat","","6 makis à l’avocat.",5.00,"2020/11/MAKIS-AVOCATS.jpg"],
+["Maki concombre","","6 makis au concombre.",5.00,"2026/01/MAKIS-CONCOMBRE.jpg"],
+["California Maki","","6 makis à l’avocat, saumon et graines de sésame.",6.80,"2020/12/6-CALIFORNIA-MAKIS.jpg"],
+["Kiba Maki","","6 makis au saumon, fromage et graines de sésame.",6.80,"2025/03/6-KIBA-MAKIS.jpg"],
+["Ueno Maki","","6 makis au fromage, avocat et graines de sésame.",6.80,"2025/03/6_UENO-MAKIS.jpg"],
+["Shibuya Maki","","8 makis à l’avocat, fromage, saumon cru et graines de sésame.",10.50,"2025/03/SHIBUYA-MAKIS.jpg"],
+["Cheesy Maki","","8 makis au fromage et à l’avocat couverts d’une fine tranche de saumon et de graines de sésame.",10.50,"2020/12/CHEESY-MAKIS.jpg"],
+["Futo Maki","","8 makis au concombre, avocat, thon et saumon.",10.50,"2020/12/PLAT-SEUL-ME-4.jpg"],
+["Ebi Maki","Crevette","8 makis au beignet de crevette façon tempura, avocat, saumon cru et graines de sésame.",10.50,"2020/12/EBI-MAKIS.jpg"],
+["Kyo Maki","","8 makis à l’avocat, saumon cuit et oignons frits.",10.50,"2020/12/KYO-MAKIS.jpg"],
+["Tuna Maki","","8 makis à l’avocat, thon cuit et oignons frits.",10.50,"2020/12/TUNA-MAKIS.jpg"],
+["T Maki Saumon","","1 maki cornet au saumon et à l’avocat.",6.80,"2020/12/T-MAKI-SAUMON.jpg"],
+["T Maki Thon","","1 maki cornet au thon et à l’avocat.",6.80,"2021/02/T-MAKI-THON.jpg"],
+["Maki Sushi ML","","5 sushis saumon | 6 makis California",15.40,"2025/05/PLAT-SEUL-ML.jpg",1],
+["Maki Sushi MC","","5 sushis (2 saumon, 1 crevette, 1 thon et 1 dorade) | 6 makis saumon",15.40,"2025/05/PLAT-SEUL-MC.jpg",1],
+["Maki MCM","","18 makis : 6 thon, 6 saumon et 6 California",15.40,"2025/05/PLAT-SEUL-MCM-ZOOM.jpg",1],
+["18 California Maki CM26","","18 makis avocat saumon",17.50,"2025/03/PLAT-SEUL-CM26.jpg",1],
+["Menu CM","18 makis California","Soupe miso | Salade de choux | 18 makis California",18.90,"2021/02/MENU-CM-18-MAKIS-CALIFORNIA.jpg"],
+["Menu CV","Maki","Soupe miso | Salade de choux | 18 makis : 6 concombre, 6 avocat et 6 fromage",14.90,"2026/01/MENU-CV-2026.jpg"],
+["Maki CV","","18 makis : 6 concombre, 6 avocat et 6 fromage",13.40,"2026/01/MAKIS-CV-2026-PLAT-SEUL.jpg",1],
+["Sashimi Maki Saumon DM","","15 sashimis assortis | 6 makis au saumon",19.50,"2026/01/PLAT-SEUL-DM-MAKIS-SASHIMIS-SAUMON.jpg",1],
+["Sashimi Maki MDM","","15 sashimis assortis | 6 makis California",20.50,"2025/05/PLAT-SEUL-MDM-SASHIMIS-MAKIS.jpg",1],
+["Sashimi Maki Ginza","","15 sashimis assortis : 5 saumon, 5 thon, 5 dorade | 8 makis fromage, avocat, saumon et sésame",23.00,"2025/05/PLAT-SEUL-GINZA-MAKIS-SASHIMIS.jpg",1],
+["Menu MES","","Soupe miso | Salade de choux | 12 sashimis saumon | 6 makis California | 2 sushis saumon | Riz",23.50,"2020/12/MENU-MES-MAKIS-SUSHIS-SASHIMIS.jpg"],
+["Sashimi Sushi Maki MES","","12 sashimis saumon | 6 makis California | 2 sushis saumon",22.00,"2025/05/MES-PLAT-SEUL.jpg",1],
+["Sushi Saumon","Shake","2 sushis au saumon.",5.00,"2020/12/SUSHI-SAUMON.jpg"],
+["Sushi Dorade","Tai","2 sushis à la dorade.",5.00,"2020/12/SUSHI-DORADE.jpg"],
+["Sushi Crevette","Ebi","2 sushis à la crevette.",5.00,"2020/12/SASHIMI-CREVETTE.jpg"],
+["Sushi Thon","Maguro","2 sushis au thon.",6.00,"2020/12/SUSHI-THON.jpg"],
+["Sushi Œufs de saumon","Ikura","2 sushis aux œufs de saumon.",8.00,"2020/12/SUSHI-IKURA.jpg"],
+["Sushi Anguille","Unagi","2 sushis à l’anguille.",5.00,"2020/12/SUSHI-UNAGI.jpg"],
+["8 Sushis Saumon CS","","8 sushis au saumon.",15.40,"2025/03/PLAT-SEUL-CS-SUSHI.jpg",1],
+["Sushis MCS Divers","","8 sushis : 4 saumon, 2 thon, 1 dorade, 1 crevette",16.00,"2025/05/PLAT-SEUL-MCS.jpg",1],
+["Menu CS","100% saumon","Soupe miso | Salade de choux | 8 sushis saumon",16.90,"2020/12/MENU-CS-SUSHIS-SAUMON.jpg"],
+["Sashimi Sushi ME","","18 sashimis de poisson assortis : saumon, thon, dorade | 4 sushis : 2 saumon, 1 thon, 1 dorade",23.00,"2025/05/PLAT-SEUL-ME.jpg",1],
+["Sashimi Saumon","Shake","12 tranches de saumon.",14.50,"2020/12/SHAKE-SASHIMI-SAUMON.jpg"],
+["Sashimi Dorade","Tai","12 tranches de dorade.",14.50,"2020/12/SASHIMI-DORADE.jpg"],
+["Sashimi Thon","Maguro","12 tranches de thon.",18.00,"2020/12/SASHIMI-THON.jpg"],
+["12 sashimis","Thon, saumon et dorade","",16.00,"2020/12/Sashimis-assortiment-maison-de-kyoto.jpg"],
+["Shake Don","","Fines tranches de saumon posées sur un grand bol de riz vinaigré.",14.40,"2025/03/SHAKE-DON-PLAT-SEUL-NEW.jpg",1],
+["Chirachi Don","","Fines tranches de poisson posées sur un grand bol de riz vinaigré : saumon, thon, dorade.",15.00,"2025/03/PLAT-SEUL-CHIRACHI-DON.jpg",1],
+["Chirachi Don Thon","","Fines tranches de thon posées sur un grand bol de riz vinaigré.",15.50,"2025/03/PLAT-SEUL-CHIRACHI-DON-THON.jpg",1],
+["Sashimi MD","","20 sashimis de poisson assortis : 10 saumon, 5 thon, 5 dorade",21.00,"2025/05/PLAT-SEUL-MD.jpg",1],
+["Sashimi MDS","","20 sashimis de saumon",20.50,"2025/05/PLAT-SEUL-MDS-SASHIMIS-SAUMON.jpg",1],
+["Brochettes blanc de poulet","","",4.60,"2020/12/BROCHETTES-FILET-POULET.jpg"],
+["Brochettes boulettes de poulet","","",4.60,"2020/12/BROCHETTES-BOULETTES.jpg"],
+["Brochettes bœuf-fromage","","",4.60,"2020/12/BROCHETTES-BOEUF-FROMAGE.jpg"],
+["Brochettes bœuf","","",4.60,"2020/12/BROCHETTES-BOEUF.jpg"],
+["Brochettes crevettes","","",8.90,"2020/12/BROCHETTES-CREVETTES.jpg"],
+["Brochettes saumon","","",6.50,"2020/12/BROCHETTES-SAUMON.jpg"],
+["Brochettes thon","","",6.50,"2020/12/BROCHETTES-THON.jpg"],
+["Brochettes Saint-Jacques","Kaibashira","",8.90,"2020/12/BROCHETTES-COQUILLES.jpg"],
+["Menu A","Viande","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | Riz",15.80,"2020/12/MENU-A-VIANDE.jpg"],
+["Menu B","Mixtes","Soupe miso | Salade de choux | 4 brochettes de viande : 1 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 3 brochettes de fruits de mer : 1 crevette, 1 coquille Saint-Jacques, 1 saumon | Riz",21.00,"2020/12/MENU-B-MIXTES.jpg"],
+["Menu Fruits de Mer","","Soupe miso | Salade de choux | 4 brochettes : 1 saumon, 1 thon, 1 crevette, 1 coquille Saint-Jacques | Riz",18.00,"2020/12/MENU-FRUITS-DE-MER.jpg"],
+["Menu 100% Poisson","","Soupe miso | Salade de choux | 2 brochettes de saumon | 2 brochettes de thon | Riz",17.50,"2020/12/MENU-100-POISSON.jpg"],
+["Menu 100% Saumon","","Soupe miso | Salade de choux | 4 brochettes de saumon | Riz",17.50,"2020/12/MENU-100-SAUMON.jpg"],
+["Menu 100% Fromage","","Soupe miso | Salade de choux | 5 brochettes bœuf fromage | Riz nature",15.80,"2020/12/MENU-100-FROMAGE.jpg"],
+["Menu F","3 sushis saumon","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 3 sushis au saumon | Riz",19.50,"2021/02/MENU-F-3-SUSHIS-SAUMON.jpg"],
+["Menu F Dégustation","6 makis saumon","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 6 makis au saumon | Riz",19.50,"2021/02/MENU-F-MAKIS.jpg"],
+["Menu F Dégustation","6 makis California","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 6 makis California | Riz",19.50,"2024/09/MENU-F-MAKIS-CALIFORNIA.jpg"],
+["Menu F Dégustation","6 sashimis saumon","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 6 sashimis au saumon | Riz",19.50,"2021/02/MENU-F-SASHIMIS-SAUMON.jpg"],
+["Menu F Dégustation","Plateau 3","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 3 makis + 1 sushi + 3 sashimis au saumon | Riz",19.50,"2021/02/MENU-F-PLATEAU-3-SAUMON.jpg"],
+["Menu F Dégustation","4 nems poulet","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 4 nems au poulet | Riz",19.50,"2024/09/MENU-F-NEMS.jpg"],
+["Menu F Dégustation","5 gyozas poulet","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 5 gyozas au poulet | Riz",19.50,"2021/02/MENU-F-GYOZAS.jpg"],
+["Menu F Dégustation","5 gyozas légumes","Soupe miso | Salade de choux | 5 brochettes de viande : 2 bœuf fromage, 1 blanc de poulet, 1 boulette de poulet, 1 bœuf | 5 gyozas aux légumes | Riz",19.50,"2021/02/MENU-F-GYOZAS.jpg"],
+["Menu Gourmet","Brochettes, pour 2","2 soupes miso | 2 salades de choux | 21 sashimis | 6 makis | 8 sushis | 6 brochettes (2 bœuf, 2 fromage et 2 blanc de poulet)",55.00,"2021/02/MENU-GOURMET-BROCHETTES.jpg"],
+["Menu Tempura crevettes","","Soupe miso | Salade de choux | Beignets de crevettes et légumes | Riz nature | Sauce tempura",16.50,"2021/01/MENU-TEMPURAS.jpg"],
+["Menu Tempura crevettes et poisson","","Soupe miso | Salade de choux | Beignets de crevettes, thon, saumon et légumes | Riz nature | Sauce tempura",18.50,"2021/01/MENU-TEMPURAS.jpg"],
+["Menu Gourmet","Tempura crevettes, pour 2","2 soupes miso | 2 salades de choux | 21 sashimis | 6 makis | 8 sushis | 6 crevettes tempura",55.00,"2020/12/MENU-GOURMET-TEMPURAS.jpg"],
+["Unagi Don","","Fines tranches d’anguille posées sur un grand bol de riz vinaigré.",17.40,"2026/01/UNAGI-DON-PLAT-SEUL-NOUVEAU.jpg",1],
+["Menu Shake Don","","Soupe miso | Salade de choux | Fines tranches de saumon posées sur un grand bol de riz vinaigré",15.90,"2020/12/SHAKE-DON-MENU.jpg"],
+["Menu Shake Don Avocat","","Soupe miso | Salade de choux | Fines tranches de saumon posées sur un grand bol de riz vinaigré | Supplément avocat",18.50,"2021/10/SHAKE-DON-AVOCAT-MENU.jpg"],
+["Menu Chirachi Don","","Soupe miso | Salade de choux | Fines tranches de poisson posées sur un grand bol de riz vinaigré : saumon, thon, dorade",16.50,"2020/12/CHIRACHI-DON-MENU.jpg"],
+["Menu Chirachi Don Avocat","","Soupe miso | Salade de choux | Fines tranches de poisson posées sur un grand bol de riz vinaigré : saumon, thon, dorade | Supplément avocat",19.10,"2021/10/CHIRACHI-DON-AVOCAT-MENU.jpg"],
+["Menu Chirachi Don Thon","","Soupe miso | Salade de choux | Fines tranches de thon posées sur un grand bol de riz vinaigré",17.00,"2025/03/CHIRACHI-DON-THON-MENU.jpg"],
+["Menu Chirachi Don Thon Avocat","","Soupe miso | Salade de choux | Fines tranches de thon posées sur un grand bol de riz vinaigré | Supplément avocat",19.60,"2025/03/CHIRACHI-DON-THON-AVOCAT-MENU.jpg"],
+["Menu Unagi Don","","Soupe miso | Salade de choux | Fines tranches d’anguille posées sur un grand bol de riz vinaigré",18.90,"2020/12/UNAGI-DON-MENU.jpg"],
+["Menu Unagi Don Avocat","","Soupe miso | Salade de choux | Fines tranches d’anguille posées sur un grand bol de riz vinaigré | Supplément avocat",21.50,"2026/01/UNAGI-DON-AVOCAT-MENU.jpg"],
+["Menu L","Maki Sushi","Soupe miso | Salade de choux | 5 sushis saumon | 6 makis California",16.90,"2020/12/MENU-L-SUSHIS-MAKIS.jpg"],
+["Menu C","Maki Sushi","Soupe miso | Salade de choux | 5 sushis (2 saumon, 1 crevette, 1 thon et 1 dorade) | 6 makis saumon",16.90,"2020/12/MENU-C-MAKI-SUSHI-SOUPE-SALADE.jpg"],
+["Menu CM","Maki","Soupe miso | Salade de choux | 18 makis : 6 thon, 6 saumon et 6 California",16.90,"2020/12/MENU-CM-MAKIS.jpg"],
+["Menu CS","Sushis","Soupe miso | Salade de choux | 8 sushis : 4 saumon, 2 thon, 1 dorade, 1 crevette",17.50,"2020/12/MENU-CS-SUSHIS.jpg"],
+["Menu DM","Sashimi Maki","Soupe miso | Salade de choux | 15 sashimis assortis | 6 makis saumon | Riz",21.00,"2020/12/MAKI-SASHIMI-SAUMON-MENU.jpg"],
+["Menu D","Sashimi","Soupe miso | Salade de choux | 20 sashimis de poisson assortis : 10 saumon, 5 thon, 5 dorade | Riz",22.50,"2020/12/MENU-D-SASHIMIS.jpg"],
+["Menu MDM","Sashimi Maki","Soupe miso | Salade de choux | 15 sashimis assortis | 6 makis California | Riz",22.00,"2020/12/MENU-MDM-SASHIMIS-MAKIS.jpg"],
+["Menu MDS","Sashimi","Soupe miso | Salade de choux | 20 sashimis de saumon | Riz",22.00,"2020/12/MENU-MDS-SASHIMIS-SAUMON.jpg"],
+["Menu ME","Sashimi Sushi","Soupe miso | Salade de choux | 18 sashimis de poisson assortis : saumon, thon, dorade | 4 sushis : 2 saumon, 1 thon, 1 dorade | Riz",24.50,"2020/12/MENU-ME-SASHIMI-SUSHI.jpg"],
+["Menu Ginza","Sashimi Maki","Soupe miso | Salade de choux | 15 sashimis assortis : 5 saumon, 5 thon, 5 dorade | 8 makis fromage, avocat, saumon et sésame | Riz",24.50,"2020/12/MENU-GINZA-MAKIS.jpg"],
+["Supplément avocat","","",2.60,"2021/02/AVOCAT-SUPPLEMENT.jpg"],
+["Menu 100% Gyozas","Légumes","Soupe miso | Salade de choux | 10 gyozas aux légumes | Riz",14.50,"2021/02/MENU-GYOZAS-10-P.jpg"],
+["Menu 100% Gyozas","Poulet","Soupe miso | Salade de choux | 10 gyozas poulet | Riz",14.50,"2021/02/MENU-GYOZAS-10-P.jpg"],
+["Menu Ebi Maki","Gyozas poulet","Soupe miso | Salade de choux | 5 gyozas poulet | 6 ebi makis",16.00,"2021/02/MENU-GYOZAS-EBI-MAKIS.jpg"],
+["Menu Ebi Maki","Gyozas légumes","Soupe miso | Salade de choux | 5 gyozas aux légumes | 6 ebi makis",16.00,"2021/02/MENU-GYOZAS-EBI-MAKIS.jpg"],
+["Sauce soja salée","Dosette 10 ml","",0.15,"2021/01/Sauce-Soja-maison-de-kyoto.jpg"],
+["Sauce soja sucrée","Dosette 10 ml","",0.15,"2021/01/Sauce-Soja-maison-de-kyoto.jpg"],
+["Boules de coco","2 pièces","2 boules de coco.",4.50,"2025/01/2-BOULES-COCO.jpg"],
+["Boules de coco","3 pièces","3 boules de coco.",5.50,"2020/12/3-BOULES-COCO.jpg"],
+["Daifuku Mochi Nature","","Pâtisserie de riz moelleux garnie de pâte de haricot rouge. Arôme nature Shiro. 100 g.",5.00,"2021/11/DAIFUKU-Mochi-Nature.jpg"],
+["Daifuku Mochi Cerise","","Pâtisserie de riz moelleux garnie de pâte de haricot rouge. Arôme cerise. 100 g.",5.00,"2021/11/DAIFUKU-Mochi-Cerise.jpg"],
+["Daifuku Mochi Thé Vert","","Pâtisserie de riz moelleux garnie de pâte de haricot rouge. Arôme thé vert. 100 g.",5.00,"2021/11/DAIFUKU-Mochi-The-Vert.jpg"],
+["Daifuku Mochi Sésame Noir","","Pâtisserie de riz moelleux garnie de pâte de haricot rouge. Arôme sésame noir. 100 g.",5.00,"2021/11/DAIFUKU-Mochi-Sesame.jpg"],
+["Mochi Cream Cerise","","Dessert à base de pâte de riz fourré de crème glacée. Parfum cerise.",3.20,"2021/02/MOCHI-CREAM-CERISE.jpg"],
+["Mochi Cream Mangue","","Dessert à base de pâte de riz fourré de crème glacée. Parfum mangue.",3.20,"2021/02/MOCHI-CREAM-MANGUE.jpg"],
+["Mochi Cream Passion","","Dessert à base de pâte de riz fourré de crème glacée. Parfum passion.",3.20,"2021/02/MOCHI-CREAM-PASSION.jpg"],
+["Mochi Cream Thé Vert","","Dessert à base de pâte de riz fourré de crème glacée. Parfum thé vert.",3.20,"2021/02/MOCHI-CREAM-THE-VERT.jpg"],
+["Mochi Cream Vanille","","Dessert à base de pâte de riz fourré de crème glacée. Parfum vanille.",3.20,"2022/10/MOCHI-CREAM-VANILLE.jpg"],
+["Mystère® Vanille","","Glace parfum vanille enrobée de praline et son cœur de meringue.",5.50,"2021/04/MYSTERE-GLACE-DESSERT.jpg"],
+["Coco givrée","","Véritable noix de coco remplie d’une crème glacée saveur noix de coco.",6.50,"2021/05/COCO-GIVREE.jpg"],
+["Smarties® Pop Up","","Glace parfum vanille aux éclats de Smarties, avec des mini Smarties.",5.50,"2021/03/GLACE-SMARTIES-POPUP.jpg"],
+["Dorayaki","","",5.00,"2021/01/Dessert-dorayaki-ouvert-maison-de-kyoto.jpg"],
+["Nougat sésame","","Confiserie à base de cacahuètes et de graines de sésame.",5.00,"2020/12/NOUGAT.jpg"],
+["Boule de glace","Sésame noir","1 boule de glace au sésame noir.",3.20,"2021/04/BOULE-GLACE-SESAME-NOIR.jpg"],
+["Boule de glace","Thé vert","1 boule de glace au thé vert.",3.20,"2021/04/GLACE-THE-VERT.jpg"],
+["Lychees au sirop","","Fruits tropicaux au sirop.",5.00,"2021/06/LYCHEES-SIROP.jpg"],
+["Evian","50 cl","",3.00,"2026/03/EVIAN-50-CL-BOUTEILLE.jpg"],
+["San Pellegrino","50 cl","",3.00,"2021/02/san-pellegrino-50cl-la-maison-de-kyoto.jpg"],
+["Evian","100 cl","",4.50,"2026/03/EVIAN-1-L-BOUTEILLE.jpg"],
+["San Pellegrino","100 cl","",4.50,"2021/02/san-pellegrino-1l-la-maison-de-kyoto.jpg"],
+["Kirin Ichiban","33 cl","",5.50,"2021/02/kirin-ichiban-33-cl-la-maison-de-kyoto.jpg"],
+["Kirin Ichiban","50 cl","",7.00,"2021/02/kirin-ichiban-50-cl-la-maison-de-kyoto.jpg"],
+["Asahi Super Dry","33 cl","",5.50,"2021/03/asahi-super-dry-33cl-la-maison-de-kyoto.jpg"],
+["Asahi Super Dry","50 cl","",7.00,"2021/02/asahi-super-dry-50cl-la-maison-de-kyoto.jpg"],
+["Coca-Cola","33 cl","",2.20,"2021/02/coca-cola-la-maison-de-kyoto.jpg"],
+["Coca-Cola Zéro","33 cl","",2.20,"2021/03/coca-cola-zero-la-maison-de-kyoto.jpg"],
+["Orangina","33 cl","",2.20,"2021/03/orangina-la-maison-de-kyoto.jpg"],
+["Aloe Gold Poire","50 cl","",4.20,"2025/03/GOLD-PEAR-ALOE-Poire-LMDK.jpg"],
+["Aloe Vera King Ananas","50 cl","",4.20,"2025/03/LMDK-Aloe-Vera-King-Ananas.jpg"],
+["Jus d’abricot","25 cl","",3.80,"2021/02/granini-abricot-la-maison-de-kyoto-1.jpg"],
+["Jus de pomme","25 cl","",3.80,"2021/02/granini-pomme-la-maison-de-kyoto-100x100.jpg"],
+["Jus de lychee","25 cl","",4.20,"2021/02/jus-lychee-la-maison-de-kyoto.jpg"],
+["Ramune Limonade","20 cl","",4.20,"2021/02/limonade-ramune-la-maison-de-kyoto.jpg"],
+["Sancerre","Loire, 75 cl","",26.00,"2021/03/VIN-Sancerre.jpg"],
+["Pouilly Fumé","Loire, 75 cl","",26.00,"2021/03/pouilly-fume-la-maison-de-kyoto.jpg"],
+["Chablis","Bourgogne, 75 cl","",28.00,"2021/03/VIN-Chablis.jpg"],
+["Haedus","Côtes de Provence, 75 cl","",19.00,"2021/03/haedus-rose-ferry-lacombe-la-maison-de-kyoto.jpg"],
+["1603","Luberon, 75 cl","",19.00,"2021/03/1603-rose-Sannes-la-maison-de-kyoto.jpg"],
+["Saint-Nicolas","Loire, 75 cl","",19.00,"2021/03/Vin-SAINT-NICOLAS.jpg"],
+["Brouilly","Beaujolais, 75 cl","",20.00,"2021/03/Brouilly-2024.jpg"],
+["Saint-Émilion Grand Cru","Bordeaux, 75 cl","",34.00,"2021/03/Saint-Emilion-VIN.jpg"],
+["Saké Hakutsuru","30 cl","",14.00,"2021/03/HAKUTSURU-Sake.jpg"],
+["Saké Premium Hakutsuru Daiginjo","72 cl","",29.00,"2026/02/SAKE-Kobe-Japan.jpg"],
+["Saké Michisakari","30 cl","",18.00,"2021/03/MICHISAKARI-Sake.jpg"],
+["Takara Plum","Liqueur de prune, 75 cl","",15.00,"2026/02/TAKARA-Plum.jpg"]
+];
+const CATS=[
+["entrees","Entrées & accompagnements",[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]],
+["makis","Makis",[20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47]],
+["sushis","Sushis",[48,49,50,51,52,53,54,36,37,55,56,57,46,47]],
+["sashimis","Sashimis",[58,59,60,61,62,63,64,43,44,65,66,57,45,46,47]],
+["brochettes","Brochettes",[67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89]],
+["tempura","Tempura & croustillants",[13,14,15,90,91,92,16,17,18,19]],
+["plats","Plats seuls",[62,63,64,93,54,36,37,38,39,42,55,43,44,65,66,57,45,47]],
+["froids","Menus froids",[94,95,96,97,98,99,100,101,102,103,104,40,41,105,56,106,107,108,109,110,111,46,112]],
+["chauds","Menus chauds",[75,76,77,78,79,80,113,114,115,116,90,91,81,82,83,84,85,86,87,88,89,92]],
+["duo","Menus duo",[89,92]],
+["vege","Végétarien",[0,2,3,4,5,6,8,9,10,23,24,41,42,113,19]],
+["supplements","Suppléments",[112]],
+["sauces","Sauces",[117,118]],
+["desserts","Desserts",[119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137]],
+["boissons","Boissons",[138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166]]
+];
+const DRINK_GROUPS=[["Eaux",[138,139,140,141]],["Sodas & jus de fruits",[146,147,148,149,150,151,152,153,154]],["Bières japonaises",[142,143,144,145]],["Vins blancs",[155,156,157]],["Vins rosés",[158,159]],["Vins rouges",[160,161,162]],["Saké",[163,164,165]],["Liqueurs",[166]]];
+
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const VEG=new Set(CATS.find(c=>c[0]==="vege")[2]);
+const items=P.map((p,id)=>({id,n:p[0],s:p[1],d:p[2],p:p[3],img:IMG+p[4],plat:!!p[5],veg:VEG.has(id)}));
+const BANNERS={brochettes:"2026/04/SLIDER-3-BROCHETTES-1024x373.png",plats:"2026/04/SLIDER-1-PLATS-SEULS-1024x373.png"};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get("lmdk-cart",{}), favs=new Set(store.get("lmdk-favs",[]));
+let cat="entrees", query="", favOnly=false;
+
+/* Hours: Mon-Sat 11:45-14:00, 18:45-22:00 */
+const SERV=[[11*60+45,14*60],[18*60+45,22*60]];
+const DAYS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const hm=m=>`${Math.floor(m/60)}h${String(m%60).padStart(2,"0")}`;
+function status(){
+  const d=new Date(), wd=d.getDay(), m=d.getHours()*60+d.getMinutes(), el=$("#status");
+  let txt, open=false;
+  if(wd!==0){
+    for(const [a,b] of SERV){ if(m>=a&&m<b){open=true;txt=`Ouvert, jusqu’à ${hm(b)}`;break} }
+    if(!open){ const next=SERV.find(([a])=>m<a); if(next) txt=`Fermé, ouvre à ${hm(next[0])}`; }
+  }
+  if(!txt){ const nd=(wd===6||wd===0)?"lundi":"demain"; txt=`Fermé, ouvre ${nd} à 11h45`; }
+  el.classList.toggle("closed",!open); el.querySelector("span").textContent=txt;
+}
+function hoursTable(){
+  const wd=new Date().getDay(), order=[1,2,3,4,5,6,0];
+  $("#hours").innerHTML=order.map(i=>`<tr class="${i===wd?"today":""}"><td>${DAYS[i]}</td><td>${i===0?"Fermé":"11h45 – 14h00, 18h45 – 22h00"}</td></tr>`).join("");
+}
+
+/* Menu */
+function chips(){
+  $("#chips").innerHTML=CATS.map(c=>`<button class="chip" role="tab" data-cat="${c[0]}" aria-selected="${c[0]===cat}">${esc(c[1])}</button>`).join("");
+}
+function card(it){
+  const q=cart[it.id]||0;
+  const tags=(it.plat?`<span class="tag">Plat seul</span>`:"")+(it.veg?`<span class="tag veg"><svg class="i"><use href="#i-leaf"/></svg>Végétarien</span>`:"");
+  return `<button class="item" data-id="${it.id}" aria-label="${esc(it.n+(it.s?", "+it.s:""))}, ${eur(it.p)}">
+    <span class="t"><span class="h">${esc(it.n)}</span>${it.s?`<span class="sub">${esc(it.s)}</span>`:""}${it.d?`<span class="d">${esc(it.d.replace(/ \| /g,", "))}</span>`:""}
+    <span class="meta"><span class="price">${eur(it.p)}</span>${tags}</span></span>
+    <span class="thumb"><img loading="lazy" src="${it.img}" alt=""><span class="add ${q?"in":""}" data-quick="${it.id}" aria-hidden="true">${q?q:`<svg class="i"><use href="#i-plus"/></svg>`}</span></span>
+  </button>`;
+}
+function render(){
+  const body=$("#menuBody"); let html="";
+  const ql=query.trim().toLowerCase();
+  if(ql||favOnly){
+    let list=items.filter(it=>(!favOnly||favs.has(it.id))&&(!ql||(it.n+" "+it.s+" "+it.d).toLowerCase().includes(ql)));
+    const title=favOnly&&!ql?"Mes plats favoris":`Résultats${ql?` pour « ${esc(query.trim())} »`:""}`;
+    html=`<div class="cat-title"><h3>${title}</h3><span>${list.length} plat${list.length>1?"s":""}</span></div>`;
+    html+=list.length?`<div class="list">${list.map(card).join("")}</div>`:`<div class="empty">${favOnly&&!ql?"Touchez le cœur d’un plat pour le retrouver ici.":"Aucun plat ne correspond. Essayez « saumon », « gyoza » ou « menu »."}</div>`;
+  } else {
+    const c=CATS.find(c=>c[0]===cat);
+    html=`<div class="cat-title"><h3>${esc(c[1])}</h3><span>${c[2].length} choix</span></div>`;
+    if(BANNERS[cat]) html+=`<div class="banner"><img loading="lazy" src="${IMG+BANNERS[cat]}" alt=""></div>`;
+    if(cat==="boissons") html+=DRINK_GROUPS.map(([g,ids])=>`<h4 class="group">${g}</h4><div class="list">${ids.map(i=>card(items[i])).join("")}</div>`).join("");
+    else html+=`<div class="list">${c[2].map(i=>card(items[i])).join("")}</div>`;
+  }
+  body.innerHTML=html;
+  body.classList.remove("swap"); void body.offsetWidth; body.classList.add("swap");
+  $("#chips")._hs&&$("#chips")._hs();
+  $$(".chip").forEach(b=>b.setAttribute("aria-selected",!ql&&!favOnly&&b.dataset.cat===cat));
+}
+function goCat(c,scroll=true){
+  cat=c; query=""; $("#q").value=""; favOnly=false; $("#favFilter").setAttribute("aria-pressed","false");
+  render();
+  const chip=$(`.chip[data-cat="${c}"]`); chip&&chip.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  if(scroll){ const y=$("#menuBody").getBoundingClientRect().top+scrollY-parseInt(getComputedStyle(document.documentElement).getPropertyValue("--head"))-64; scrollTo({top:y,behavior:"smooth"}); }
+}
+
+/* Cart */
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((a,[id,q])=>a+items[id].p*q,0);
+function saveCart(){
+  for(const k in cart) if(cart[k]<=0) delete cart[k];
+  store.set("lmdk-cart",cart);
+  const n=count(), t=total();
+  $("#cartN").textContent=n; $("#cartN").classList.toggle("on",n>0);
+  $("#barQ").textContent=`Voir le panier (${n} article${n>1?"s":""})`; $("#barT").textContent=eur(t);
+  $("#bar").classList.toggle("on",n>0&&!openSheet);
+  $$("[data-quick]").forEach(el=>{const q=cart[el.dataset.quick]||0; el.classList.toggle("in",q>0); el.innerHTML=q?q:`<svg class="i"><use href="#i-plus"/></svg>`});
+}
+function addTo(id,q){
+  cart[id]=(cart[id]||0)+q; saveCart();
+  const b=$("#cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+}
+function toast(t){const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+
+/* Sheets */
+let openSheet=null, lastFocus=null;
+function open(id){
+  if(openSheet&&openSheet!==id) $("#"+openSheet).classList.remove("on");
+  if(!openSheet) lastFocus=document.activeElement;
+  openSheet=id; $("#"+id).classList.add("on"); $("#scrim").classList.add("on"); document.body.classList.add("lock"); $("#bar").classList.remove("on");
+  setTimeout(()=>{const f=$("#"+id).querySelector("[data-close],button"); f&&f.focus({preventScroll:true})},60);
+}
+function close(){
+  if(!openSheet) return;
+  $("#"+openSheet).classList.remove("on"); $("#scrim").classList.remove("on"); document.body.classList.remove("lock");
+  openSheet=null; saveCart(); lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});
+}
+
+/* Product sheet */
+let cur=null, pq=1;
+function openProduct(id){
+  cur=items[id]; pq=1;
+  const compo=cur.d.includes(" | ")?`<ul class="compo">${cur.d.split(" | ").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:(cur.d?`<p class="pdesc">${esc(cur.d)}</p>`:"");
+  $("#pBody").innerHTML=`<div class="pimg"><img src="${cur.img}" alt="${esc(cur.n)}">
+    <button class="iconbtn fav" id="pFav" aria-pressed="${favs.has(cur.id)}" aria-label="Ajouter aux favoris"><svg class="i"><use href="#i-heart"/></svg></button>
+    <button class="iconbtn close" data-close aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="pinfo"><h2 class="ptitle" id="pTitle">${esc(cur.n)}</h2>${cur.s?`<p class="psub">${esc(cur.s)}</p>`:""}
+    <div class="meta"><span class="price">${eur(cur.p)}</span>${cur.plat?`<span class="tag">Plat seul</span>`:""}${cur.veg?`<span class="tag veg"><svg class="i"><use href="#i-leaf"/></svg>Végétarien</span>`:""}</div>
+    ${compo}</div>`;
+  updP(); open("pSheet");
+}
+function updP(){ $("#pQty").textContent=pq; $("#pMinus").disabled=pq<=1; $("#pAddT").textContent=eur(cur.p*pq); }
+
+/* Cart sheet */
+function renderCart(){
+  const ids=Object.keys(cart);
+  if(!ids.length){
+    $("#cBody").innerHTML=`<div class="cart-empty"><div class="bowl"></div><p><b style="color:var(--ink)">Votre panier est vide.</b><br>Parcourez la carte pour ajouter vos plats.</p><button class="btn btn-ink" style="margin-top:18px" data-gocarte>Voir la carte</button></div>`;
+    $("#cFoot").style.display="none"; return;
+  }
+  $("#cFoot").style.display="";
+  $("#cBody").innerHTML=ids.map(id=>{const it=items[id],q=cart[id];return `<div class="line"><img src="${it.img}" alt=""><div><h4>${esc(it.n)}</h4>${it.s?`<div class="sub">${esc(it.s)}</div>`:""}<div class="lp">${eur(it.p*q)}</div></div>
+    <div class="qty"><button data-dec="${id}" aria-label="Retirer un ${esc(it.n)}"><svg class="i"><use href="#i-minus"/></svg></button><output>${q}</output><button data-inc="${id}" aria-label="Ajouter un ${esc(it.n)}"><svg class="i"><use href="#i-plus"/></svg></button></div></div>`}).join("")+
+  `<form class="promo" id="promo"><label class="sr" for="promoIn">Code promo</label><input id="promoIn" placeholder="Code promo" autocomplete="off"><button>Appliquer</button></form><p class="msg" id="promoMsg"></p>
+   <div class="totals"><div><span>Sous-total</span><span>${eur(total())}</span></div><div><span>Retrait au restaurant</span><span>Gratuit</span></div><div class="big"><span>Total</span><span>${eur(total())}</span></div></div>
+   <div class="note"><svg class="i"><use href="#i-pin"/></svg><span>Aucune livraison à domicile. Commande à retirer au 73 bis, boulevard Carnot, Le Vésinet.</span></div>`;
+  $("#toCheckout").textContent=`Valider la commande, ${eur(total())}`;
+}
+
+/* Checkout */
+let pick={day:null,slot:null};
+function openDays(){
+  const out=[], d=new Date(); d.setHours(0,0,0,0);
+  for(let i=0;out.length<6&&i<10;i++){const x=new Date(d); x.setDate(d.getDate()+i); if(x.getDay()!==0) out.push({date:x,i});}
+  return out;
+}
+function slotsFor(date){
+  const now=new Date(), isToday=date.toDateString()===now.toDateString(), min=now.getHours()*60+now.getMinutes()+20;
+  return [[12*60,13*60+45],[19*60,21*60+45]].map(([a,b])=>{const r=[];for(let m=a;m<=b;m+=15) if(!isToday||m>=min) r.push(m);return r;});
+}
+const dayLabel=(x,i)=>i===0?"Aujourd’hui":i===1?"Demain":x.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","");
+function renderCheckout(){
+  const days=openDays();
+  if(pick.day===null||!days.some(d=>d.date.getTime()===pick.day)){
+    const first=days.find(d=>slotsFor(d.date).flat().length); pick.day=first.date.getTime(); pick.slot=null;
+  }
+  const sel=new Date(pick.day), [lunch,dinner]=slotsFor(sel);
+  const sb=(arr,label)=>arr.length?`<div class="slots"><h5>${label}</h5><div class="slotgrid">${arr.map(m=>`<button type="button" class="slot" data-slot="${m}" aria-pressed="${pick.slot===m}">${hm(m)}</button>`).join("")}</div></div>`:"";
+  const f=store.get("lmdk-client",{});
+  const fld=(id,l,t,ac,ex="")=>`<div class="field" id="f-${id}"><label for="${id}">${l}</label><input id="${id}" type="${t}" autocomplete="${ac}" value="${esc(f[id]||"")}" ${ex}><span class="e">${t==="email"?"Saisissez une adresse e-mail valide.":t==="tel"?"Saisissez un numéro de téléphone valide.":"Ce champ est obligatoire."}</span></div>`;
+  $("#oBody").innerHTML=`
+    <h3><i>1</i>Retrait au restaurant</h3>
+    <div class="days">${days.map(({date,i})=>`<button type="button" class="day" data-day="${date.getTime()}" aria-pressed="${date.getTime()===pick.day}"><small>${dayLabel(date,i)}</small><b>${date.getDate()}</b><small>${date.toLocaleDateString("fr-FR",{month:"short"}).replace(".","")}</small></button>`).join("")}</div>
+    ${sb(lunch,"Midi")}${sb(dinner,"Soir")}
+    ${!lunch.length&&!dinner.length?`<p class="msg">Plus de créneau disponible ce jour-là. Choisissez un autre jour.</p>`:""}
+    <p class="msg" id="slotErr"></p>
+    <h3><i>2</i>Vos coordonnées</h3>
+    <div class="two">${fld("fn","Prénom","text","given-name")}${fld("ln","Nom","text","family-name")}</div>
+    ${fld("tel","Téléphone","tel","tel",'inputmode="tel"')}
+    ${fld("mail","Adresse e-mail","email","email")}
+    <div class="field"><label for="notes">Notes de commande (facultatif)</label><textarea id="notes" placeholder="Allergies, baguettes en plus…"></textarea></div>
+    <h3><i>3</i>Paiement</h3>
+    <div class="paybox"><b>Paiement sur place</b><p>Vous payez au moment de retirer votre commande. Espèces, carte bancaire, Visa, American Express, titres-restaurant, chèques vacances ANCV.</p></div>
+    <label class="check" id="cgvRow"><input type="checkbox" id="cgv"><span>J’ai lu et j’accepte les <a href="https://lamaisondekyoto.com/conditions-generales-de-vente/" target="_blank" rel="noopener">conditions générales de vente</a>. Je m’engage à récupérer ma commande au restaurant, aucune livraison à domicile n’est proposée.</span></label>
+    <div class="note"><svg class="i"><use href="#i-bag"/></svg><span class="recap">${count()} article${count()>1?"s":""} : ${Object.entries(cart).map(([id,q])=>`${q} × ${esc(items[id].n)}${items[id].s?" "+esc(items[id].s):""}`).join(", ")}</span></div>`;
+  $("#placeOrder").textContent=`Commander, ${eur(total())}`;
+  arrows($("#oBody .days"));
+  $("#oFoot").style.display="";
+}
+function validate(){
+  let ok=true;
+  const chk=(id,test)=>{const v=$("#"+id).value.trim(), good=test(v); $("#f-"+id).classList.toggle("err",!good); if(!good&&ok){$("#"+id).focus(); ok=false;} return good;};
+  if(pick.slot===null){ $("#slotErr").textContent="Choisissez un créneau de retrait."; $("#slotErr").scrollIntoView({block:"center",behavior:"smooth"}); return false; }
+  chk("fn",v=>v.length>0); chk("ln",v=>v.length>0);
+  chk("tel",v=>v.replace(/[^\d+]/g,"").length>=10); chk("mail",v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  if(!ok) return false;
+  const c=$("#cgv").checked; $("#cgvRow").classList.toggle("err",!c);
+  if(!c){ $("#cgv").focus(); toast("Acceptez les conditions pour commander"); return false; }
+  return true;
+}
+function placeOrder(){
+  if(!validate()) return;
+  const client={fn:$("#fn").value.trim(),ln:$("#ln").value.trim(),tel:$("#tel").value.trim(),mail:$("#mail").value.trim()};
+  store.set("lmdk-client",client);
+  const d=new Date(pick.day), num="LMDK-"+String(Math.floor(1000+Math.random()*9000)), t=total(), n=count();
+  const when=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  $("#oTitle").textContent="Merci !"; $("#oBack").style.visibility="hidden";
+  $("#oBody").innerHTML=`<div class="done"><div class="seal"><svg class="i"><use href="#i-check"/></svg></div>
+    <h2>Commande confirmée</h2><p class="recap">Merci ${esc(client.fn)}, votre commande sera prête ${when} à ${hm(pick.slot)}.</p>
+    <div class="ticket"><div><span>Numéro</span><b>${num}</b></div><div><span>Retrait</span><b>${when[0].toUpperCase()+when.slice(1)}, ${hm(pick.slot)}</b></div><div><span>Adresse</span><b>73 bis, bd Carnot, Le Vésinet</b></div><div><span>Articles</span><b>${n}</b></div><div><span>À régler sur place</span><b>${eur(t)}</b></div></div>
+    <div class="ctas" style="justify-content:center"><a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=73+bis+boulevard+Carnot+78110+Le+V%C3%A9sinet" target="_blank" rel="noopener">Itinéraire</a><a class="btn btn-line" href="tel:+33130714986">Appeler</a></div>
+    <p class="demo">Maquette de démonstration : cette commande n’est pas transmise au restaurant.</p></div>`;
+  $("#oFoot").style.display="none";
+  cart={}; saveCart(); $("#bar").classList.remove("on");
+}
+
+
+/* Avis : valeurs de référence, relevées le 5 décembre 2026.
+   Mise à jour automatique : renseigner REVIEWS_FEED (fichier JSON tenu à jour, ex. par une automatisation)
+   et/ou GOOGLE_MAPS_KEY (note et nombre d'avis Google lus en direct). */
+const REVIEWS_FEED = "";      // ex. "https://lamaisondekyoto.com/avis.json"
+const GOOGLE_MAPS_KEY = "";   // clé Google Maps JavaScript API (Places)
+let REVIEWS=[
+  {id:"google",src:"Google",dom:"google.com",score:4.7,count:951,url:"https://g.page/lamaisondekyoto?we"},
+  {id:"uber",src:"Uber Eats",dom:"ubereats.com",score:4.8,count:2000,plus:true,url:"https://www.ubereats.com/fr/paris/food-delivery/la-maison-de-kyoto/mTRgrhM8SkWXsXczRpVTzg"},
+  {id:"tripadvisor",src:"Tripadvisor",dom:"tripadvisor.fr",score:4.6,count:385,url:"https://www.tripadvisor.fr/Restaurant_Review-g801281-d2307882-Reviews-La_Maison_de_Kyoto-Le_Vesinet_Yvelines_Ile_de_France.html"},
+  {id:"facebook",src:"Facebook",dom:"facebook.com",reco:100,count:20,url:"https://www.facebook.com/lamaisondekyoto/reviews"}
+];
+const nf=n=>n.toLocaleString("fr-FR");
+function renderReviews(){
+  $("#reviews").innerHTML=REVIEWS.map(r=>{
+    const cnt=`${nf(r.count)}${r.plus?"+":""} avis`;
+    const big=r.reco!=null?`${r.reco} %`:r.score.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1});
+    const mid=r.reco!=null?`<span class="rec">recommandent</span>`:`<span class="stars" role="img" aria-label="${big} sur 5">★★★★★<b style="width:${r.score/5*100}%">★★★★★</b></span>`;
+    return `<a class="rev" href="${r.url}" target="_blank" rel="noopener" aria-label="Voir les avis ${r.src} : ${big}${r.reco!=null?" recommandent":" sur 5"}, ${cnt}">
+      <span class="rev-top"><img class="logo" src="https://www.google.com/s2/favicons?domain=${r.dom}&sz=64" alt="" width="32" height="32"><span class="src">${r.src}</span></span>
+      <span class="rev-mid"><span class="score">${big}</span>${mid}</span>
+      <span class="rev-bot"><span class="cnt">${cnt}</span><span class="see">Voir les avis<svg class="i"><use href="#i-ext"/></svg></span></span></a>`;
+  }).join("");
+}
+async function refreshReviews(){
+  if(REVIEWS_FEED){ try{ const d=await (await fetch(REVIEWS_FEED,{cache:"no-store"})).json(); REVIEWS=REVIEWS.map(r=>({...r,...(d[r.id]||{})})); renderReviews(); }catch(e){} }
+  if(GOOGLE_MAPS_KEY){ try{
+    await new Promise((ok,ko)=>{const s=document.createElement("script"); s.src=`https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_KEY}&libraries=places&loading=async&callback=__gm`; window.__gm=ok; s.onerror=ko; document.head.appendChild(s);});
+    const {Place}=await google.maps.importLibrary("places");
+    const {places}=await Place.searchByText({textQuery:"La Maison de Kyoto, 73 bis boulevard Carnot, 78110 Le Vésinet",fields:["rating","userRatingCount"],maxResultCount:1});
+    if(places&&places[0]&&places[0].rating){ const g=REVIEWS.find(r=>r.id==="google"); g.score=places[0].rating; g.count=places[0].userRatingCount; renderReviews(); }
+  }catch(e){} }
+}
+
+/* Flèches sur les listes qui défilent de côté */
+function arrows(sc){
+  if(sc._hs) return sc._hs(); 
+  const w=document.createElement("div"); w.className="hs-wrap"; sc.parentNode.insertBefore(w,sc); w.appendChild(sc); sc.classList.add("hs");
+  const mk=(c,ic,lab)=>{const b=document.createElement("button"); b.type="button"; b.className="hs-btn "+c; b.setAttribute("aria-label",lab); b.innerHTML=`<svg class="i"><use href="#${ic}"/></svg>`; w.appendChild(b); return b;};
+  const L=mk("l","i-chl","Faire défiler vers la gauche"), Rb=mk("r","i-chr","Faire défiler vers la droite");
+  const upd=()=>{const max=sc.scrollWidth-sc.clientWidth-2, l=sc.scrollLeft>2, r=sc.scrollLeft<max;
+    L.classList.toggle("on",l); Rb.classList.toggle("on",r); sc.classList.toggle("ml",l); sc.classList.toggle("mr",r);};
+  L.onclick=()=>sc.scrollBy({left:-sc.clientWidth*.6,behavior:"smooth"});
+  Rb.onclick=()=>sc.scrollBy({left:sc.clientWidth*.6,behavior:"smooth"});
+  sc.addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd);
+  sc._hs=upd; upd(); setTimeout(upd,400);
+}
+
+/* Défilement automatique lent, reprend la main au doigt */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function autoScroll(sc,speed=28){
+  if(sc.scrollWidth<=sc.clientWidth+4) { if(innerWidth>=760) return; }
+  if(RM){ arrows(sc); return; }
+  [...sc.children].forEach(c=>{const k=c.cloneNode(true); k.classList.add("clone"); k.setAttribute("aria-hidden","true"); k.querySelectorAll?.("button,a").forEach(x=>x.tabIndex=-1); if(k.matches("button,a")) k.tabIndex=-1; sc.appendChild(k);});
+  sc.classList.add("auto");
+  let pos=sc.scrollLeft, last=0, hold=false, idle=0, vis=true;
+  const stop=()=>{hold=true; clearTimeout(idle)}, go=()=>{clearTimeout(idle); idle=setTimeout(()=>{pos=sc.scrollLeft; hold=false},2500)};
+  sc.addEventListener("pointerdown",stop); sc.addEventListener("touchstart",stop,{passive:true});
+  sc.addEventListener("pointerup",go); sc.addEventListener("touchend",go,{passive:true});
+  sc.addEventListener("wheel",()=>{stop();go()},{passive:true});
+  sc.addEventListener("mouseenter",stop); sc.addEventListener("mouseleave",go);
+  sc.addEventListener("focusin",stop); sc.addEventListener("focusout",go);
+  sc.addEventListener("scroll",()=>{ const half=sc.scrollWidth/2; if(hold&&sc.scrollLeft>=half) sc.scrollLeft-=half; },{passive:true});
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(sc);
+  const tick=ts=>{ const dt=last?Math.min(ts-last,64):0; last=ts;
+    if(!hold&&vis&&sc.scrollWidth>sc.clientWidth+4){ pos+=speed*dt/1000; const half=sc.scrollWidth/2; if(pos>=half) pos-=half; sc.scrollLeft=pos; }
+    requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/* Events */
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const chip=t.closest(".chip"); if(chip){goCat(chip.dataset.cat,false);return}
+  const env=t.closest("[data-go]"); if(env){goCat(env.dataset.go);return}
+  const quick=t.closest("[data-quick]");
+  if(quick){ e.stopPropagation(); const it=items[quick.dataset.quick]; addTo(it.id,1); toast(`${it.n}${it.s?" "+it.s:""} ajouté`); return }
+  const item=t.closest(".item"); if(item){openProduct(+item.dataset.id);return}
+  if(t.closest("[data-close]")||t===$("#scrim")){close();return}
+  const inc=t.closest("[data-inc]"), dec=t.closest("[data-dec]");
+  if(inc||dec){ const id=(inc||dec).dataset[inc?"inc":"dec"]; cart[id]+=inc?1:-1; saveCart(); renderCart(); if(!count()) $("#cBody").querySelector("button")?.focus(); return }
+  if(t.closest("[data-gocarte]")){close();goCat(cat);return}
+  if(t.closest('[data-open="cart"]')){e.preventDefault();renderCart();open("cSheet");return}
+  if(t.closest("[data-fav]")){e.preventDefault();favOnly=true;$("#favFilter").setAttribute("aria-pressed","true");render();location.hash="carte";return}
+  const day=t.closest("[data-day]"); if(day){ keepFields(); pick.day=+day.dataset.day; pick.slot=null; renderCheckout(); return }
+  const slot=t.closest("[data-slot]"); if(slot){ pick.slot=+slot.dataset.slot; $$("[data-slot]").forEach(b=>b.setAttribute("aria-pressed",b===slot)); $("#slotErr").textContent=""; return }
+});
+function keepFields(){ const f={}; ["fn","ln","tel","mail"].forEach(k=>{const el=$("#"+k); if(el) f[k]=el.value}); if(Object.keys(f).length) store.set("lmdk-client",{...store.get("lmdk-client",{}),...f}); }
+$("#pMinus").onclick=()=>{if(pq>1){pq--;updP()}};
+$("#pPlus").onclick=()=>{pq++;updP()};
+$("#pAdd").onclick=()=>{addTo(cur.id,pq); close(); toast(`${pq} × ${cur.n} ajouté${pq>1?"s":""}`)};
+document.addEventListener("click",e=>{const f=e.target.closest("#pFav"); if(!f) return; favs.has(cur.id)?favs.delete(cur.id):favs.add(cur.id); store.set("lmdk-favs",[...favs]); f.setAttribute("aria-pressed",favs.has(cur.id)); if(favOnly) render();});
+$("#cartBtn").onclick=$("#barBtn").onclick=()=>{renderCart();open("cSheet")};
+$("#toCheckout").onclick=()=>{$("#oTitle").textContent="Validation";$("#oBack").style.visibility="";renderCheckout();open("oSheet");$("#oBody").scrollTop=0};
+$("#oBack").onclick=()=>{keepFields();renderCart();open("cSheet")};
+$("#placeOrder").onclick=placeOrder;
+document.addEventListener("submit",e=>{ if(e.target.id==="promo"){ e.preventDefault(); const v=$("#promoIn").value.trim(); $("#promoMsg").textContent=v?`Le code « ${v} » n’est pas valide.`:"Saisissez un code promo."; } });
+$("#q").addEventListener("input",e=>{query=e.target.value; render()});
+$("#favFilter").onclick=()=>{favOnly=!favOnly; $("#favFilter").setAttribute("aria-pressed",favOnly); render()};
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+
+/* Swipe down to close on mobile */
+$$(".sheet").forEach(sh=>{ let y0=null;
+  sh.addEventListener("touchstart",e=>{const body=sh.querySelector(".sh-body"); y0=(body.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});
+  sh.addEventListener("touchend",e=>{ if(y0!==null&&e.changedTouches[0].clientY-y0>90&&innerWidth<760) close(); y0=null },{passive:true});
+});
+
+chips(); render(); saveCart(); status(); hoursTable(); setInterval(status,60000);
+renderReviews(); refreshReviews();
+if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.25}); io.observe($(".steps")); } else $(".steps").classList.add("in");
+arrows($("#chips"));
+addEventListener("load",()=>{ autoScroll($(".awards"),26); autoScroll($(".envies"),30); autoScroll($(".facts ul"),22); });
+})();
+</script>
+</body>
+</html>
